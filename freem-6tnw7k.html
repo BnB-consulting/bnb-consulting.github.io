@@ -116,6 +116,15 @@
       }
       .ai-icon { flex-shrink: 0; color: #3B82F6; font-size: 13px; margin-top: 1px; }
 </style>
+<!--admin-layout-->
+<style id="bnb-layout">
+html { overflow-y: scroll; scrollbar-gutter: stable; }
+.card { min-width: 0; }
+@media (min-width: 768px) {
+  .card-grid, .cat-panel.active { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+</style>
+<!--/admin-layout-->
 </head>
 <body>
   <div class="wrap">
@@ -1857,7 +1866,7 @@
     p.textContent = message;
     box.appendChild(p);
   };
-  empty(document.querySelector('#panel-rank .card-grid'), '지금 신청할 수 있는 추천 지원사업이 없습니다.');
+  empty(document.querySelector('#panel-rank .card-grid'), '이번 주는 조건에 맞는 추천 공고가 없어요. 담당 컨설턴트가 계속 확인하고 있어요.');
   empty(document.querySelector('#panel-extra .extra-list'), '지금 진행 중인 공고가 없습니다.');
   all('.cat-panel').forEach(function (panel) {
     var button = document.querySelector('.cat-btn[data-cat-idx="' + panel.id.replace('cat-panel-', '') + '"] .cat-btn-count');

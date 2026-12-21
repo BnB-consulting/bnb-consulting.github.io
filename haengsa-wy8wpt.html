@@ -123,6 +123,15 @@
     .extra-list .card { height: 270px; }
   }
 </style>
+<!--admin-layout-->
+<style id="bnb-layout">
+html { overflow-y: scroll; scrollbar-gutter: stable; }
+.card { min-width: 0; }
+@media (min-width: 768px) {
+  .card-grid, .cat-panel.active { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+</style>
+<!--/admin-layout-->
 </head>
 <body>
   <div class="wrap">

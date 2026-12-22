@@ -4,9 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
 <title>(주)필드오브랩 대표님 - 지원사업 현황 | BnB컨설팅</title>
 <meta property="og:title" content="(주)필드오브랩 지원사업 매칭 현황">
-<meta property="og:description" content="이번 주 매칭된 지원사업 2건, 마감임박 0건 확인하기">
+<meta property="og:description" content="이번 주 매칭된 지원사업 0건, 마감임박 0건 확인하기">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://bnb-consulting.github.io/og-v1.png">
 <meta property="og:image:width" content="1200">
@@ -2161,6 +2162,43 @@ html { overflow-y: scroll; scrollbar-gutter: stable; }
       document.getElementById('cat-panel-' + idx).classList.add('active');
     }
   </script>
+<!--admin-hide-->
+<script id="bnb-hidden" data-list="[{&quot;url&quot;: &quot;https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128393&quot;, &quot;title&quot;: &quot;2027년 홍콩 춘계 보석박람회 한국관 참가업체 모집 공고&quot;}, {&quot;url&quot;: &quot;https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128416&quot;, &quot;title&quot;: &quot;2027년 일본 도쿄 반려동물용품 전시회 (INTERPETS) 한국관 참가기업 모집 공고&quot;}]">
+(function () {
+  var list = JSON.parse(document.getElementById('bnb-hidden').getAttribute('data-list'));
+  var all = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+  var text = function (s) { return String(s || '').replace(/\s+/g, ' ').trim(); };
+  all('.card').forEach(function (card) {
+    var link = card.querySelector('a.apply'), title = card.querySelector('.title');
+    var url = link ? link.getAttribute('href') : '';
+    var hit = list.some(function (x) { return x.url ? x.url === url : text(x.title) === text(title && title.textContent); });
+    if (hit) card.parentNode.removeChild(card);
+  });
+  ['rank', 'category', 'extra'].forEach(function (name) {
+    var nums = all('#stats-' + name + ' .num');
+    if (nums.length < 2) return;
+    var cards = all('#panel-' + name + ' .card');
+    nums[0].textContent = cards.length + '건';
+    nums[1].textContent = cards.filter(function (c) { return c.querySelector('.dday-urgent'); }).length + '건';
+  });
+  var empty = function (box, message) {
+    if (!box || box.querySelector('.card, .empty')) return;
+    var p = document.createElement('p');
+    p.className = 'empty';
+    p.style.gridColumn = '1 / -1';
+    p.textContent = message;
+    box.appendChild(p);
+  };
+  empty(document.querySelector('#panel-rank .card-grid'), '이번 주는 조건에 맞는 추천 공고가 없어요. 담당 컨설턴트가 계속 확인하고 있어요.');
+  empty(document.querySelector('#panel-extra .extra-list'), '지금 진행 중인 공고가 없습니다.');
+  all('.cat-panel').forEach(function (panel) {
+    var button = document.querySelector('.cat-btn[data-cat-idx="' + panel.id.replace('cat-panel-', '') + '"] .cat-btn-count');
+    if (button) button.textContent = all('.card', panel).length + '건';
+    empty(panel, '지금 신청할 수 있는 지원사업이 없습니다.');
+  });
+})();
+</script>
+<!--/admin-hide-->
 <!--admin-new-->
 <script id="bnb-new" data-list="[{&quot;url&quot;: &quot;https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128416&quot;, &quot;title&quot;: &quot;2027년 일본 도쿄 반려동물용품 전시회 (INTERPETS) 한국관 참가기업 모집 공고&quot;}, {&quot;url&quot;: &quot;https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128393&quot;, &quot;title&quot;: &quot;2027년 홍콩 춘계 보석박람회 한국관 참가업체 모집 공고&quot;}]">
 (function () {
